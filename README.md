@@ -2,22 +2,17 @@
 
 **A free online editor that adds colored labels and leader lines to any LaTeX equation.** Click a symbol, say what it means, and export an annotated equation as SVG, PDF or PNG.
 
+**[Open Symbolens](https://goodluckjack.github.io/Symbolens/)**. No account and nothing to install.
+
+![Demo: click each symbol in E = mc², type what it means, then export the figure](docs/demo.gif)
+
+Use it to explain a formula in a paper, lecture, slide deck, poster or blog post. It runs in your browser, with no server and no tracking. To work offline, download the single HTML file from [Releases](https://github.com/GoodLuckJack/Symbolens/releases).
+
+If Symbolens saves you time, a star helps other people find it.
+
+## Example
+
 ![Annotated equation: Bayes' theorem with a plain-language label on each part](docs/bayes.png)
-
-Use it to explain a formula in a paper, lecture, slide deck, poster or blog post. It runs in your browser, with no account, no server and no tracking.
-
-**[Open Symbolens](https://goodluckjack.github.io/symbolens/)**, or download the single HTML file from [Releases](https://github.com/GoodLuckJack/symbolens/releases). It works offline.
-
-## Build from source
-
-You need Node.js 22.18 or later.
-
-```sh
-npm ci
-npm run build
-```
-
-Then open `dist/index.html`. It is one file and works offline.
 
 ## What it does
 
@@ -73,8 +68,8 @@ If Symbolens helped with a paper, talk, course or article, please cite it. GitHu
   author  = {{GoodLuckJack}},
   title   = {Symbolens: annotated equations in the browser},
   year    = {2026},
-  version = {0.3.2},
-  url     = {https://github.com/GoodLuckJack/symbolens}
+  version = {0.3.3},
+  url     = {https://github.com/GoodLuckJack/Symbolens}
 }
 ```
 
@@ -95,6 +90,15 @@ Symbolens builds on other people's work:
 Full license texts are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). [PROVENANCE.md](docs/PROVENANCE.md) records how each part was made.
 
 ## Development
+
+You need Node.js 22.18 or later.
+
+```sh
+npm ci
+npm run build
+```
+
+Then open `dist/index.html`. It is one file and works offline.
 
 ```sh
 npm run check   # types, tests, browser tests and release checks

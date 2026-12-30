@@ -26,6 +26,10 @@ MathJax's default font set, New Computer Modern, ships on npm without a license 
 
 OpenAI Codex refined the 0.3.0 editor: quick styles, export preview, source removal, image PDF, saving and tests. The image PDF writer extends this project's own PDF structure and uses the browser's compression. Anthropic Claude reviewed 0.3.1 and prepared 0.3.2. No packages were added and no code was copied from other projects.
 
+## 0.3.3
+
+Anthropic Claude recorded `demo.gif` from the app itself and made `social.png` from the app's own export and logo. No packages were added.
+
 ## Human review
 
 The project owner directed the design and approved the release. No line-by-line human code review has been recorded.

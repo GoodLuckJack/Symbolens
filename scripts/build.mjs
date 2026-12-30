@@ -38,7 +38,7 @@ const html = (await readFile('src/ui/index.html', 'utf8'))
 await mkdir('dist', { recursive: true });
 await writeFile('dist/index.html', html);
 await writeFile('dist/.nojekyll', '');
-await writeFile('dist/preview.png', await readFile('docs/bayes.png'));
+await writeFile('dist/preview.png', await readFile('docs/social.png'));
 await writeFile('dist/LICENSE.txt', await readFile('LICENSE'));
 await writeFile('dist/THIRD_PARTY_NOTICES.txt', notices);
 console.log(`dist/index.html ${(html.length / 1024).toFixed(0)} KB`);

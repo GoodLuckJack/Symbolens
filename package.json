@@ -1,6 +1,6 @@
 {
   "name": "symbolens",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "Free online editor to annotate LaTeX equations with labels and leader lines. Exports SVG, PDF and PNG.",
   "keywords": [
@@ -15,10 +15,10 @@
   ],
   "license": "MIT",
   "author": "GoodLuckJack",
-  "homepage": "https://goodluckjack.github.io/symbolens/",
+  "homepage": "https://goodluckjack.github.io/Symbolens/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GoodLuckJack/symbolens.git"
+    "url": "git+https://github.com/GoodLuckJack/Symbolens.git"
   },
   "type": "module",
   "engines": {

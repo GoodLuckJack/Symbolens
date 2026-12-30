@@ -4,10 +4,10 @@ title: "Symbolens: annotated equations in the browser"
 type: software
 authors:
   - alias: GoodLuckJack
-version: 0.3.2
+version: 0.3.3
 date-released: "2026-12-29"
-repository-code: "https://github.com/GoodLuckJack/symbolens"
-url: "https://goodluckjack.github.io/symbolens/"
+repository-code: "https://github.com/GoodLuckJack/Symbolens"
+url: "https://goodluckjack.github.io/Symbolens/"
 license: MIT
 abstract: A browser editor that adds labels and leader lines to LaTeX equations and exports vector figures.
 keywords:

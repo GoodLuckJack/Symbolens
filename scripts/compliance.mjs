@@ -42,7 +42,7 @@ const RULES = [
 // Optional: list private words (one per line) in .private-words. Git ignores that file.
 if (existsSync('.private-words')) for (const w of readFileSync('.private-words', 'utf8').split('\n').map((s) => s.trim()).filter(Boolean)) RULES.push(['private word', new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')]);
 const scan = (text, where) => { for (const [kind, re] of RULES) if (re.test(text)) bad(`Possible ${kind}: ${where}`); };
-for (const f of files) if (!/\.(png)$/.test(f) && !['.private-words', join('scripts', 'compliance.mjs')].includes(f)) {
+for (const f of files) if (!/\.(png|gif)$/.test(f) && !['.private-words', join('scripts', 'compliance.mjs')].includes(f)) {
   const t = readFileSync(f, 'utf8');
   scan(f.startsWith('licenses') || f === 'THIRD_PARTY_NOTICES.txt' ? t.replace(/\S+@\S+/g, '') : t, f);
 }
