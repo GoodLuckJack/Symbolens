@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 GoodLuckJack
+SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Free online editor that adds colored labels and leader lines to LaTeX equations. Export annotated equations as SVG, PDF or PNG. Private and offline.">
+<meta property="og:title" content="Symbolens: annotate LaTeX equations">
+<meta property="og:description" content="Free online editor that adds colored labels and leader lines to LaTeX equations. Export annotated equations as SVG, PDF or PNG. Private and offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goodluckjack.github.io/symbolens/">
+<meta property="og:image" content="https://goodluckjack.github.io/symbolens/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Symbolens: annotate LaTeX equations online</title>
+<link rel="icon" href="%ICON%">
+<style>%CSS%</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#6041ce"/><path d="M24 9H10l9 9-9 9h14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><circle cx="26" cy="18" r="3" fill="#d8ff95"/></svg>
+  <h1>Symbolens</h1>
+  <select id="examples" aria-label="Examples"></select>
+  <span class="grow"></span>
+  <button id="undo" class="icon" title="Undo" data-icon="undo"></button>
+  <button id="redo" class="icon" title="Redo" data-icon="redo"></button>
+  <button id="open" class="outline" data-icon="folder"><span>Open</span></button>
+  <button id="share" class="outline" data-icon="link"><span>Share</span></button>
+  <button id="export" class="primary" data-icon="export"><span>Export</span></button>
+  <input type="file" id="file" accept=".json,.svg" hidden>
+</header>
+<main>
+  <section class="work" aria-label="Figure">
+    <div class="bar">
+      <button id="auto" data-icon="arrange"><span>Auto layout</span></button>
+      <span id="dimensions"></span><span class="grow"></span>
+      <button id="out" class="icon" title="Zoom out" data-icon="minus"></button>
+      <button id="fit" title="Fit to view">Fit</button>
+      <button id="in" class="icon" title="Zoom in" data-icon="plus"></button>
+      <button id="focus" class="icon" title="Focus mode" aria-pressed="false" data-icon="focus"></button>
+    </div>
+    <div id="stage">
+      <div id="sheet">
+        <svg id="paper" tabindex="0" role="application" aria-label="Equation. Use Left and Right to move between symbols, Up and Down to grow or shrink the selection, Enter to label it." xmlns="http://www.w3.org/2000/svg"></svg>
+        <form id="pop" hidden>
+          <div class="pop-row"><code id="popTex"></code><span class="grow"></span>
+            <button type="button" id="less" class="icon" title="Select less" data-icon="minus"></button>
+            <button type="button" id="more" class="icon" title="Select more" data-icon="plus"></button></div>
+          <input id="popText" maxlength="120" autocomplete="off" placeholder="What does this mean?" aria-label="Label text">
+          <div class="pop-row"><button type="button" id="popCancel">Cancel</button><span class="grow"></span><button class="primary" id="popSave">Add label</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="source">
+      <div class="row"><label for="tex">LaTeX source</label><span id="error" role="alert"></span><span class="grow"></span><span id="status" role="status"></span></div>
+      <textarea id="tex" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="2000" rows="2" placeholder="Paste LaTeX, for example E = mc^2"></textarea>
+      <div id="keys" role="group" aria-label="Insert LaTeX"></div>
+    </div>
+  </section>
+  <aside aria-label="Properties">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabLabels" aria-controls="paneLabels" aria-selected="true">Labels</button>
+      <button role="tab" id="tabStyle" aria-controls="paneStyle" aria-selected="false" tabindex="-1">Figure style</button>
+    </div>
+    <div id="paneLabels" role="tabpanel" aria-labelledby="tabLabels">
+      <p id="empty">Click any symbol in the equation to label it. Click again to select more.</p>
+      <div class="summary"><b id="total"></b><span>Click a symbol to label it</span></div><ul id="items"></ul>
+      <div id="quick"></div><div id="detail" hidden>
+        <label for="label">Label text</label>
+        <textarea id="label" maxlength="120" rows="2"></textarea>
+        <p class="hint">Use $…$ for math, such as $x_i$.</p>
+        <span class="legend" id="colorName">Color</span><div id="colors" role="radiogroup" aria-labelledby="colorName"></div>
+        <span class="legend" id="sideName">Position</span><div id="sides" class="segment" role="radiogroup" aria-labelledby="sideName"></div>
+        <button id="remove" class="danger" data-icon="trash"><span>Delete label</span></button>
+      </div>
+    </div>
+    <div id="paneStyle" role="tabpanel" aria-labelledby="tabStyle" hidden>
+      <fieldset id="presets"><legend>Quick styles</legend><button data-look="paper">Paper</button><button data-look="talk">Slides</button><button data-look="night">Night</button></fieldset>
+      <span class="legend" id="bgName">Background</span><div id="bg" class="segment" role="radiogroup" aria-labelledby="bgName"></div>
+      <span class="legend" id="tagName">Label style</span><div id="tag" class="segment" role="radiogroup" aria-labelledby="tagName"></div>
+      <label for="equationSize">Equation size <output id="equationSizeOut"></output></label><input type="range" id="equationSize" min="24" max="120" step="2">
+      <label for="labelSize">Label size <output id="labelSizeOut"></output></label><input type="range" id="labelSize" min="10" max="40" step="1">
+      <label for="lineWidth">Line width <output id="lineWidthOut"></output></label><input type="range" id="lineWidth" min="0.5" max="5" step="0.1">
+      <button id="resetStyle" class="outline">Restore defaults</button>
+    </div>
+  </aside>
+</main>
+<footer><span class="dot"></span><span id="saved">Private: everything stays in this browser</span><span class="grow"></span><button id="help">Shortcuts</button><button id="about">About and licenses</button></footer>
+<dialog id="dlgExport" aria-labelledby="hExport"><h2 id="hExport">Export figure</h2>
+  <div id="proof" aria-hidden="true"></div><p id="warning" role="status"></p>
+  <div class="cards">
+    <button data-export="svg"><b>SVG</b><span>Scalable artwork for slides and web.</span></button>
+    <button data-export="pdf"><b>PDF</b><span>Vector figure for LaTeX and print.</span></button>
+    <button data-export="png2"><b>PNG 2×</b><span>Documents and chat.</span></button>
+    <button data-export="png4"><b>PNG 4×</b><span>Posters and large slides.</span></button>
+    <button data-export="copy"><b>Copy image</b><span>Paste into slides or a document.</span></button>
+    <button data-export="json"><b>JSON</b><span>Plain data for scripts and AI agents.</span></button>
+  </div>
+  <label id="embedRow"><input type="checkbox" id="embed" checked> Keep source and labels in SVG for editing</label>
+  <p id="exportNote" class="hint"></p><form method="dialog"><button class="outline">Close</button></form></dialog>
+<dialog id="dlgHelp" aria-labelledby="hHelp"><h2 id="hHelp">Shortcuts</h2>
+  <dl><dt>Click</dt><dd>Select a symbol. Click it again to select more.</dd><dt>Shift + click</dt><dd>Extend the selection to another symbol</dd><dt>← →</dt><dd>Previous or next symbol, when the figure has focus</dd><dt>↑ ↓</dt><dd>Select more or less</dd><dt>Enter</dt><dd>Label the selection</dd><dt>Shift + arrows</dt><dd>Nudge the selected label</dd><dt>⌘/Ctrl + Z</dt><dd>Undo. Add Shift to redo.</dd><dt>⌘/Ctrl + S</dt><dd>Export</dd></dl>
+  <form method="dialog"><button class="outline">Close</button></form></dialog>
+<dialog id="dlgAbout" aria-labelledby="hAbout"><h2 id="hAbout">About Symbolens</h2>
+  <p>Version %VERSION%. Free and open source under the MIT License. Copyright 2026 GoodLuckJack. Developed with AI assistance. <a href="https://github.com/GoodLuckJack/symbolens" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p>
+  <p>No server, account, analytics or cookies. Your work is saved in this browser only. A share link contains the whole figure, so anyone with the link can read it.</p>
+  <details><summary>Third-party notices</summary><pre id="notices">%NOTICES%</pre></details>
+  <form method="dialog"><button class="outline">Close</button></form></dialog>
+<noscript>Symbolens needs JavaScript. It runs entirely on your device.</noscript>
+<script>%JS%</script>
+</body>
+</html>

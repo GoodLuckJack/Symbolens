@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Symbolens document",
+  "type": "object",
+  "required": ["format", "version", "latex"],
+  "properties": {
+    "format": { "const": "symbolens" },
+    "version": { "const": 1 },
+    "latex": { "type": "string", "maxLength": 2000 },
+    "annotations": {
+      "type": "array", "maxItems": 24,
+      "items": {
+        "type": "object", "required": ["target", "label"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 40 },
+          "target": {
+            "type": "object", "required": ["latex"],
+            "properties": {
+              "latex": { "type": "string", "maxLength": 2000, "description": "The part to label, copied from the equation. Spaces do not matter." },
+              "occurrence": { "type": "integer", "minimum": 0, "maximum": 999, "default": 0, "description": "Which match to use, from left to right." }
+            }
+          },
+          "label": { "type": "string", "maxLength": 120, "description": "Plain text. Use $...$ for math." },
+          "color": { "type": "integer", "minimum": 0, "maximum": 6 },
+          "side": { "enum": ["auto", "above", "below"], "default": "auto" },
+          "dx": { "type": "number", "minimum": -2000, "maximum": 2000, "default": 0 },
+          "dy": { "type": "number", "minimum": -2000, "maximum": 2000, "default": 0 }
+        }
+      }
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "background": { "enum": ["white", "transparent", "dark"] },
+        "tag": { "enum": ["soft", "outline", "plain"] },
+        "equationSize": { "type": "number", "minimum": 24, "maximum": 120 },
+        "labelSize": { "type": "number", "minimum": 10, "maximum": 40 },
+        "lineWidth": { "type": "number", "minimum": 0.5, "maximum": 5 }
+      }
+    }
+  }
+}

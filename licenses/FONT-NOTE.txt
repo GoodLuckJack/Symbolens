@@ -1,0 +1,18 @@
+MathJax TeX outlines — asset notes
+
+The editor uses the SVG output of @mathjax/mathjax-tex-font 4.1.3.
+Its package manifest declares Apache-2.0. The following related notices
+are retained for the underlying font designs. The companion WOFF2 files
+are not shipped in this HTML. Their name tables identify SIL OFL 1.1:
+
+  Copyright (c) 2022, MathJax, Inc. (<www.mathjax.org>)
+  Copyright (c) 2009-2010, Design Science, Inc. (<www.mathjax.org>),
+  with Reserved Font Name MathJax_Main.
+
+Earlier MathJax TeX fonts also carry this notice:
+  Copyright (c) 2009-2013 The MathJax Consortium, with Reserved Font Names
+  MathJax_AMS, MathJax_Main, MathJax_Math and others in the same set.
+
+The license texts follow. The editor does not relicense the font software
+under MIT. This inventory does not establish the exact lineage of each
+converted path.
